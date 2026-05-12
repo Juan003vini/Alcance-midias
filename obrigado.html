@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Alcance Mídias | Recebemos seu contato!</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Outfit:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --blue-1: #0057FF;
+  --blue-2: #00AAFF;
+  --blue-grad: linear-gradient(135deg, #0057FF 0%, #00C6FF 100%);
+  --black: #080810;
+  --black-2: #0D0D1A;
+  --black-3: #13131F;
+  --white: #F0F4FF;
+  --muted: rgba(200,210,255,0.45);
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--black);
+  color: var(--white);
+  font-family: 'Outfit', sans-serif;
+  overflow-x: hidden;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* NOISE */
+body::after {
+  content: '';
+  position: fixed; inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.035'/%3E%3C/svg%3E");
+  pointer-events: none;
+  z-index: 9999;
+  opacity: 0.5;
+}
+
+/* NAV */
+nav {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 22px 5%;
+  border-bottom: 1px solid rgba(0,100,255,0.1);
+  background: rgba(8,8,16,0.95);
+  backdrop-filter: blur(10px);
+  position: relative; z-index: 10;
+}
+.nav-logo { display: flex; align-items: center; gap: 12px; }
+.logo-name { font-weight: 900; font-size: 1.1rem; color: var(--white); }
+.logo-tag  { font-size: 0.65rem; font-weight: 400; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); }
+
+/* MAIN */
+main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 80px 20px;
+  position: relative;
+  overflow: hidden;
+}
+
+/* ORBs */
+.orb {
+  position: absolute; border-radius: 50%;
+  filter: blur(90px); pointer-events: none;
+}
+.orb-1 {
+  width: 500px; height: 500px;
+  background: radial-gradient(circle, rgba(0,87,255,0.15), transparent 70%);
+  top: -100px; left: -100px;
+  animation: drift1 12s ease-in-out infinite alternate;
+}
+.orb-2 {
+  width: 400px; height: 400px;
+  background: radial-gradient(circle, rgba(0,198,255,0.1), transparent 70%);
+  bottom: -80px; right: -80px;
+  animation: drift2 15s ease-in-out infinite alternate;
+}
+@keyframes drift1 { to { transform: translate(50px, 60px); } }
+@keyframes drift2 { to { transform: translate(-50px, -50px); } }
+
+/* Diagonal lines */
+.bg-lines {
+  position: absolute; inset: 0;
+  background-image: repeating-linear-gradient(
+    -55deg, transparent, transparent 60px,
+    rgba(0,87,255,0.02) 60px, rgba(0,87,255,0.02) 61px
+  );
+  pointer-events: none;
+}
+
+/* CHECK ANIMATION */
+.check-wrap {
+  position: relative;
+  width: 96px; height: 96px;
+  margin: 0 auto 2rem;
+  animation: popIn 0.5s cubic-bezier(0.34,1.56,0.64,1) both;
+}
+@keyframes popIn {
+  from { transform: scale(0); opacity: 0; }
+  to   { transform: scale(1); opacity: 1; }
+}
+.check-circle {
+  width: 96px; height: 96px;
+  border-radius: 50%;
+  background: rgba(0,87,255,0.12);
+  border: 2px solid rgba(0,100,255,0.4);
+  display: flex; align-items: center; justify-content: center;
+  box-shadow: 0 0 40px rgba(0,87,255,0.25);
+}
+.check-circle svg {
+  width: 44px; height: 44px;
+}
+.check-ring {
+  position: absolute; inset: -6px;
+  border-radius: 50%;
+  border: 1px solid rgba(0,150,255,0.2);
+  animation: ringPulse 2.5s ease-in-out infinite;
+}
+.check-ring-2 {
+  position: absolute; inset: -14px;
+  border-radius: 50%;
+  border: 1px solid rgba(0,150,255,0.1);
+  animation: ringPulse 2.5s ease-in-out 0.4s infinite;
+}
+@keyframes ringPulse {
+  0%,100% { transform: scale(1); opacity: 0.5; }
+  50%      { transform: scale(1.06); opacity: 1; }
+}
+
+/* EYEBROW */
+.eyebrow {
+  font-size: 0.75rem; font-weight: 700;
+  letter-spacing: 0.2em; text-transform: uppercase;
+  color: var(--blue-2);
+  display: flex; align-items: center; justify-content: center; gap: 10px;
+  margin-bottom: 1rem;
+  animation: fadeUp 0.5s ease 0.2s both;
+}
+.eyebrow::before, .eyebrow::after {
+  content: ''; width: 28px; height: 1px;
+  background: var(--blue-2); opacity: 0.5;
+}
+
+/* TITLE */
+h1 {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: clamp(2.8rem, 8vw, 6rem);
+  line-height: 0.95;
+  margin-bottom: 1.25rem;
+  animation: fadeUp 0.5s ease 0.3s both;
+}
+h1 .grad {
+  background: var(--blue-grad);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* SUBTITLE */
+.subtitle {
+  font-size: clamp(1rem, 2.2vw, 1.15rem);
+  font-weight: 300;
+  color: var(--muted);
+  max-width: 480px;
+  line-height: 1.75;
+  margin-bottom: 2.5rem;
+  animation: fadeUp 0.5s ease 0.4s both;
+}
+.subtitle strong { color: var(--white); font-weight: 600; }
+
+/* PRAZO BOX */
+.prazo-box {
+  display: inline-flex; align-items: center; gap: 12px;
+  background: var(--black-3);
+  border: 1px solid rgba(0,100,255,0.2);
+  border-radius: 6px;
+  padding: 14px 24px;
+  margin-bottom: 2.5rem;
+  animation: fadeUp 0.5s ease 0.5s both;
+}
+.prazo-icon { font-size: 1.4rem; }
+.prazo-text { text-align: left; }
+.prazo-label { font-size: 0.7rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); }
+.prazo-val   { font-family: 'Bebas Neue', sans-serif; font-size: 1.3rem; letter-spacing: 0.02em; }
+
+/* STEPS */
+.proximos-passos {
+  display: flex; gap: 12px; flex-wrap: wrap;
+  justify-content: center;
+  max-width: 620px;
+  margin-bottom: 2.5rem;
+  animation: fadeUp 0.5s ease 0.55s both;
+}
+.passo {
+  display: flex; align-items: flex-start; gap: 10px;
+  background: var(--black-2);
+  border: 1px solid rgba(0,100,255,0.1);
+  border-radius: 6px;
+  padding: 14px 16px;
+  text-align: left;
+  flex: 1; min-width: 160px;
+  transition: border-color 0.2s;
+}
+.passo:hover { border-color: rgba(0,100,255,0.3); }
+.passo-num {
+  width: 26px; height: 26px; flex-shrink: 0;
+  border-radius: 50%; background: var(--blue-grad);
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'Bebas Neue', sans-serif; font-size: 0.95rem; color: #fff;
+  box-shadow: 0 0 10px rgba(0,87,255,0.4);
+}
+.passo-text { font-size: 0.82rem; color: var(--muted); line-height: 1.5; font-weight: 300; }
+.passo-text strong { color: var(--white); font-weight: 600; display: block; margin-bottom: 2px; }
+
+/* CTA WHATSAPP */
+.cta-whats {
+  display: inline-flex; align-items: center; gap: 10px;
+  padding: 15px 32px;
+  background: var(--blue-grad);
+  color: #fff; border: none; border-radius: 4px;
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 1.3rem; letter-spacing: 0.06em;
+  cursor: pointer; text-decoration: none;
+  transition: transform 0.15s, box-shadow 0.25s;
+  box-shadow: 0 0 30px rgba(0,87,255,0.35);
+  animation: fadeUp 0.5s ease 0.65s both;
+  position: relative; overflow: hidden;
+}
+.cta-whats::after {
+  content: '';
+  position: absolute; top: 0; left: -100%; width: 55%; height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+  transition: left 0.4s;
+}
+.cta-whats:hover::after { left: 150%; }
+.cta-whats:hover { transform: translateY(-2px); box-shadow: 0 8px 36px rgba(0,87,255,0.5); }
+.cta-note {
+  margin-top: 10px; font-size: 0.72rem; color: rgba(200,210,255,0.25);
+  animation: fadeUp 0.5s ease 0.7s both;
+}
+
+/* COUNTDOWN */
+.countdown-wrap {
+  margin-top: 2.5rem;
+  animation: fadeUp 0.5s ease 0.75s both;
+}
+.countdown-label {
+  font-size: 0.7rem; letter-spacing: 0.12em; text-transform: uppercase;
+  color: var(--muted); margin-bottom: 8px;
+}
+.countdown {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 2.4rem; letter-spacing: 0.08em;
+  background: var(--blue-grad);
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* FOOTER */
+footer {
+  background: var(--black-2);
+  border-top: 1px solid rgba(0,100,255,0.07);
+  padding: 24px 5%;
+  display: flex; align-items: center; justify-content: space-between;
+  flex-wrap: wrap; gap: 12px;
+  position: relative; z-index: 10;
+}
+.footer-brand { display: flex; align-items: center; gap: 10px; }
+.footer-brand svg { width: 28px; height: 28px; }
+.footer-name { font-weight: 700; font-size: 0.9rem; }
+.footer-sub  { font-size: 0.65rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--muted); }
+footer p { font-size: 0.75rem; color: rgba(200,210,255,0.2); }
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(24px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@media (max-width: 600px) {
+  .proximos-passos { flex-direction: column; }
+  .prazo-box { flex-direction: column; text-align: center; }
+  .prazo-text { text-align: center; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">
+    <svg width="44" height="44" viewBox="0 0 100 90" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="lg" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" style="stop-color:#0057FF"/>
+          <stop offset="100%" style="stop-color:#00AAFF"/>
+        </linearGradient>
+      </defs>
+      <polygon points="0,80 20,80 50,10 35,10" fill="#F0F4FF"/>
+      <polygon points="50,10 65,10 100,80 80,80" fill="url(#lg)"/>
+      <polygon points="45,50 50,30 55,50" fill="url(#lg)" opacity="0.9"/>
+    </svg>
+    <div>
+      <div class="logo-name">Alcance Mídias</div>
+      <div class="logo-tag">Posicionamento Digital</div>
+    </div>
+  </div>
+</nav>
+
+<!-- MAIN -->
+<main>
+  <div class="bg-lines"></div>
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+
+  <!-- Check animado -->
+  <div class="check-wrap">
+    <div class="check-ring"></div>
+    <div class="check-ring-2"></div>
+    <div class="check-circle">
+      <svg viewBox="0 0 44 44" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path class="check-path" d="M10 22L18 30L34 14" stroke="url(#cg)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+        <defs>
+          <linearGradient id="cg" x1="10" y1="22" x2="34" y2="14" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#0057FF"/>
+            <stop offset="100%" stop-color="#00AAFF"/>
+          </linearGradient>
+        </defs>
+      </svg>
+    </div>
+  </div>
+
+  <p class="eyebrow">Alcance Mídias · Eventos</p>
+
+  <h1>
+    Recebemos<br>seu <span class="grad">Contato!</span>
+  </h1>
+
+  <p class="subtitle">
+    Seus dados chegaram certinho.<br>
+    <strong>Nossa equipe entra em contato em até 2 horas</strong> para entender seu evento e montar a estratégia ideal.
+  </p>
+
+  <div class="prazo-box">
+    <div class="prazo-icon">⏱️</div>
+    <div class="prazo-text">
+      <div class="prazo-label">Tempo estimado de retorno</div>
+      <div class="prazo-val">Até 2 horas · dias úteis</div>
+    </div>
+  </div>
+
+  <div class="proximos-passos">
+    <div class="passo">
+      <div class="passo-num">1</div>
+      <div class="passo-text">
+        <strong>Diagnóstico</strong>
+        Vamos entender seu evento, público e praças
+      </div>
+    </div>
+    <div class="passo">
+      <div class="passo-num">2</div>
+      <div class="passo-text">
+        <strong>Proposta</strong>
+        Montamos a estratégia e o plano de mídia
+      </div>
+    </div>
+    <div class="passo">
+      <div class="passo-num">3</div>
+      <div class="passo-text">
+        <strong>Campanha no ar</strong>
+        Em até 72h após aprovação, anúncios rodando
+      </div>
+    </div>
+  </div>
+
+  <a href="https://wa.me/5561999999999" target="_blank" class="cta-whats">
+    💬 &nbsp;Prefere falar agora no WhatsApp
+  </a>
+  <p class="cta-note">Opcional · Nosso time também entra em contato ativamente</p>
+
+  <div class="countdown-wrap">
+    <div class="countdown-label">Você receberá contato em</div>
+    <div class="countdown" id="countdown">02:00:00</div>
+  </div>
+
+</main>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-brand">
+    <svg width="28" height="28" viewBox="0 0 100 90" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="lg2" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" style="stop-color:#0057FF"/>
+          <stop offset="100%" style="stop-color:#00AAFF"/>
+        </linearGradient>
+      </defs>
+      <polygon points="0,80 20,80 50,10 35,10" fill="#F0F4FF"/>
+      <polygon points="50,10 65,10 100,80 80,80" fill="url(#lg2)"/>
+      <polygon points="45,50 50,30 55,50" fill="url(#lg2)" opacity="0.9"/>
+    </svg>
+    <div>
+      <div class="footer-name">Alcance Mídias</div>
+      <div class="footer-sub">Posicionamento Digital</div>
+    </div>
+  </div>
+  <p>© 2025 Alcance Mídias · Brasília, DF</p>
+</footer>
+
+<script>
+// ── Countdown regressivo de 2h ──────────────────────────
+let totalSeconds = 2 * 60 * 60;
+
+function updateCountdown() {
+  const h = String(Math.floor(totalSeconds / 3600)).padStart(2, '0');
+  const m = String(Math.floor((totalSeconds % 3600) / 60)).padStart(2, '0');
+  const s = String(totalSeconds % 60).padStart(2, '0');
+  document.getElementById('countdown').textContent = `${h}:${m}:${s}`;
+  if (totalSeconds > 0) totalSeconds--;
+}
+
+updateCountdown();
+setInterval(updateCountdown, 1000);
+
+// ── Check draw animation ────────────────────────────────
+const path = document.querySelector('.check-path');
+if (path) {
+  const len = path.getTotalLength();
+  path.style.strokeDasharray  = len;
+  path.style.strokeDashoffset = len;
+  path.style.transition = 'stroke-dashoffset 0.6s ease 0.3s';
+  requestAnimationFrame(() => {
+    path.style.strokeDashoffset = '0';
+  });
+}
+
+// ── Substitua o número do WhatsApp ─────────────────────
+// Troque 5561999999999 pelo seu número real no link do botão acima
+</script>
+</body>
+</html>

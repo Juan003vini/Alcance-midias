@@ -1,0 +1,1202 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Alcance Mídias | Venda Mais Ingressos com Tráfego Pago</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Outfit:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --blue-1: #0057FF;
+  --blue-2: #00AAFF;
+  --blue-grad: linear-gradient(135deg, #0057FF 0%, #00C6FF 100%);
+  --blue-glow: rgba(0, 100, 255, 0.25);
+  --black: #080810;
+  --black-2: #0D0D1A;
+  --black-3: #13131F;
+  --black-4: #1A1A2E;
+  --white: #F0F4FF;
+  --muted: rgba(200,210,255,0.45);
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--black);
+  color: var(--white);
+  font-family: 'Outfit', sans-serif;
+  overflow-x: hidden;
+}
+
+/* ── NOISE ── */
+body::after {
+  content: '';
+  position: fixed; inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.035'/%3E%3C/svg%3E");
+  pointer-events: none;
+  z-index: 9999;
+  opacity: 0.5;
+}
+
+/* ══════════════════════════════════════
+   TOP BAR
+══════════════════════════════════════ */
+.topbar {
+  background: var(--blue-grad);
+  padding: 10px 20px;
+  text-align: center;
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #fff;
+  position: sticky; top: 0; z-index: 100;
+}
+
+.topbar em {
+  font-style: normal;
+  background: rgba(0,0,0,0.25);
+  padding: 2px 10px;
+  border-radius: 2px;
+  margin-left: 8px;
+}
+
+/* ══════════════════════════════════════
+   NAV
+══════════════════════════════════════ */
+nav {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 22px 5%;
+  border-bottom: 1px solid rgba(0,100,255,0.1);
+  background: rgba(8,8,16,0.95);
+  backdrop-filter: blur(10px);
+  z-index: 90;
+}
+
+.nav-logo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+/* SVG logo inline */
+.logo-icon svg {
+  width: 44px;
+  height: 44px;
+}
+
+.logo-text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.15;
+}
+
+.logo-name {
+  font-family: 'Outfit', sans-serif;
+  font-weight: 900;
+  font-size: 1.1rem;
+  letter-spacing: -0.01em;
+  color: var(--white);
+}
+
+.logo-tag {
+  font-size: 0.65rem;
+  font-weight: 400;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.nav-cta {
+  display: inline-block;
+  padding: 10px 24px;
+  background: var(--blue-grad);
+  color: #fff;
+  font-weight: 700;
+  font-size: 0.85rem;
+  letter-spacing: 0.04em;
+  border-radius: 3px;
+  text-decoration: none;
+  transition: opacity 0.2s, transform 0.2s;
+  box-shadow: 0 0 20px rgba(0,87,255,0.4);
+}
+.nav-cta:hover { opacity: 0.88; transform: translateY(-1px); }
+
+/* ══════════════════════════════════════
+   DOBRA 1 — HERO
+══════════════════════════════════════ */
+.hero {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 80px 20px 100px;
+  overflow: hidden;
+}
+
+/* Animated gradient orbs */
+.orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(80px);
+  pointer-events: none;
+}
+.orb-1 {
+  width: 600px; height: 600px;
+  background: radial-gradient(circle, rgba(0,87,255,0.18), transparent 70%);
+  top: -100px; left: -150px;
+  animation: drift1 12s ease-in-out infinite alternate;
+}
+.orb-2 {
+  width: 500px; height: 500px;
+  background: radial-gradient(circle, rgba(0,198,255,0.12), transparent 70%);
+  bottom: -80px; right: -100px;
+  animation: drift2 15s ease-in-out infinite alternate;
+}
+
+@keyframes drift1 {
+  to { transform: translate(60px, 80px); }
+}
+@keyframes drift2 {
+  to { transform: translate(-60px, -60px); }
+}
+
+/* Diagonal lines BG */
+.hero-lines {
+  position: absolute; inset: 0;
+  background-image: repeating-linear-gradient(
+    -55deg,
+    transparent,
+    transparent 60px,
+    rgba(0,87,255,0.025) 60px,
+    rgba(0,87,255,0.025) 61px
+  );
+  pointer-events: none;
+}
+
+/* Ticket shape floating decoration */
+.ticket-deco {
+  position: absolute;
+  top: 12%;
+  right: 6%;
+  width: 110px; height: 50px;
+  border: 1px solid rgba(0,150,255,0.2);
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-size: 0.7rem;
+  color: rgba(0,150,255,0.5);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-weight: 700;
+  animation: floatY 4s ease-in-out infinite alternate;
+}
+.ticket-deco::before {
+  content: '🎟️';
+  font-size: 1.1rem;
+}
+
+.ticket-deco-2 {
+  position: absolute;
+  bottom: 18%;
+  left: 5%;
+  width: 90px; height: 44px;
+  border: 1px solid rgba(0,198,255,0.15);
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.65rem;
+  color: rgba(0,198,255,0.4);
+  letter-spacing: 0.08em;
+  font-weight: 700;
+  animation: floatY 5s ease-in-out 1s infinite alternate;
+}
+.ticket-deco-2::before { content: '📍'; font-size: 1rem; margin-right: 4px; }
+
+@keyframes floatY {
+  to { transform: translateY(-14px); }
+}
+
+.hero-eyebrow {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--blue-2);
+  margin-bottom: 24px;
+  animation: fadeUp 0.6s ease both;
+}
+.hero-eyebrow::before, .hero-eyebrow::after {
+  content: '';
+  width: 28px; height: 1px;
+  background: var(--blue-2);
+  opacity: 0.6;
+}
+
+.hero-title {
+  position: relative;
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: clamp(3.5rem, 11vw, 8.5rem);
+  line-height: 0.9;
+  letter-spacing: 0.01em;
+  animation: fadeUp 0.65s ease 0.08s both;
+  max-width: 960px;
+}
+
+.hero-title .grad {
+  background: var(--blue-grad);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.hero-title .outline {
+  -webkit-text-stroke: 2px rgba(0,150,255,0.5);
+  color: transparent;
+}
+
+.hero-sub {
+  position: relative;
+  margin-top: 28px;
+  font-size: clamp(1rem, 2.4vw, 1.2rem);
+  font-weight: 300;
+  color: var(--muted);
+  max-width: 580px;
+  line-height: 1.7;
+  animation: fadeUp 0.65s ease 0.16s both;
+}
+.hero-sub strong { color: var(--white); font-weight: 700; }
+
+/* FORM */
+.hero-form {
+  position: relative;
+  margin-top: 44px;
+  width: 100%;
+  max-width: 500px;
+  animation: fadeUp 0.65s ease 0.24s both;
+}
+
+.form-title {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--blue-2);
+  margin-bottom: 14px;
+}
+
+.fields { display: flex; flex-direction: column; gap: 12px; }
+
+.fields input, .fields select {
+  width: 100%;
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(0,100,255,0.2);
+  border-radius: 4px;
+  padding: 15px 18px;
+  color: var(--white);
+  font-family: 'Outfit', sans-serif;
+  font-size: 0.97rem;
+  outline: none;
+  transition: border-color 0.2s, background 0.2s, box-shadow 0.2s;
+  appearance: none;
+}
+.fields input::placeholder { color: rgba(200,210,255,0.3); }
+.fields input:focus, .fields select:focus {
+  border-color: var(--blue-1);
+  background: rgba(0,87,255,0.07);
+  box-shadow: 0 0 0 3px rgba(0,87,255,0.12);
+}
+.fields select option { background: #0D0D1A; color: var(--white); }
+
+.btn-main {
+  width: 100%;
+  padding: 18px 24px;
+  border: none;
+  border-radius: 4px;
+  background: var(--blue-grad);
+  color: #fff;
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 1.5rem;
+  letter-spacing: 0.06em;
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.15s, box-shadow 0.25s;
+  box-shadow: 0 0 35px rgba(0,87,255,0.4);
+}
+.btn-main::after {
+  content: '';
+  position: absolute;
+  top: 0; left: -100%;
+  width: 55%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.22), transparent);
+  transition: left 0.45s;
+}
+.btn-main:hover::after { left: 150%; }
+.btn-main:hover { transform: translateY(-2px); box-shadow: 0 8px 40px rgba(0,87,255,0.55); }
+.btn-main:active { transform: translateY(0); }
+
+.form-note {
+  margin-top: 12px;
+  text-align: center;
+  font-size: 0.76rem;
+  color: rgba(200,210,255,0.3);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+
+/* COUNTERS */
+.hero-stats {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-top: 52px;
+  flex-wrap: wrap;
+  justify-content: center;
+  animation: fadeUp 0.65s ease 0.32s both;
+}
+
+.stat {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.stat-n {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 2.4rem;
+  line-height: 1;
+  background: var(--blue-grad);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+.stat-l {
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.stat-sep {
+  width: 1px; height: 44px;
+  background: rgba(0,100,255,0.2);
+}
+
+/* ══════════════════════════════════════
+   DOBRA 2 — COMO FUNCIONA
+══════════════════════════════════════ */
+.dobra2 {
+  position: relative;
+  background: var(--black-2);
+  padding: 110px 5%;
+  overflow: hidden;
+}
+
+.dobra2::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--blue-1), var(--blue-2), transparent);
+}
+
+/* Ticket pattern bg */
+.ticket-bg {
+  position: absolute;
+  inset: 0;
+  background-image:
+    radial-gradient(circle at 20% 80%, rgba(0,87,255,0.06) 0%, transparent 50%),
+    radial-gradient(circle at 80% 20%, rgba(0,198,255,0.05) 0%, transparent 50%);
+  pointer-events: none;
+}
+
+.container { max-width: 1040px; margin: 0 auto; }
+
+.section-eyebrow {
+  text-align: center;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--blue-2);
+  margin-bottom: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+.section-eyebrow::before, .section-eyebrow::after {
+  content: '';
+  width: 32px; height: 1px;
+  background: var(--blue-2);
+  opacity: 0.45;
+}
+
+.section-title {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: clamp(2.4rem, 5.5vw, 4.5rem);
+  text-align: center;
+  line-height: 1;
+  margin-bottom: 14px;
+}
+.section-title .grad {
+  background: var(--blue-grad);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.section-desc {
+  text-align: center;
+  color: var(--muted);
+  font-size: 1.05rem;
+  font-weight: 300;
+  max-width: 520px;
+  margin: 0 auto 64px;
+  line-height: 1.7;
+}
+
+/* STEPS */
+.steps {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 2px;
+  margin-bottom: 80px;
+  position: relative;
+}
+
+/* connecting line */
+.steps::before {
+  content: '';
+  position: absolute;
+  top: 52px;
+  left: 10%; right: 10%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(0,100,255,0.3), transparent);
+  pointer-events: none;
+}
+
+.step {
+  background: var(--black-3);
+  border: 1px solid rgba(0,100,255,0.1);
+  padding: 36px 28px 32px;
+  text-align: center;
+  position: relative;
+  transition: border-color 0.25s, transform 0.25s;
+}
+.step:first-child { border-radius: 6px 0 0 6px; }
+.step:last-child  { border-radius: 0 6px 6px 0; }
+
+.step:hover {
+  border-color: rgba(0,100,255,0.4);
+  transform: translateY(-6px);
+  z-index: 1;
+}
+
+.step-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px; height: 48px;
+  border-radius: 50%;
+  background: var(--blue-grad);
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 1.4rem;
+  color: #fff;
+  margin: 0 auto 18px;
+  box-shadow: 0 0 20px rgba(0,87,255,0.4);
+}
+
+.step-icon { font-size: 1.8rem; margin-bottom: 14px; display: block; }
+
+.step-title {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 1.45rem;
+  letter-spacing: 0.02em;
+  margin-bottom: 10px;
+}
+
+.step-desc {
+  font-size: 0.88rem;
+  color: var(--muted);
+  line-height: 1.65;
+  font-weight: 300;
+}
+
+/* DIFERENCIAIS */
+.diff-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+  gap: 20px;
+}
+
+.diff-card {
+  background: var(--black-4);
+  border: 1px solid rgba(0,100,255,0.1);
+  border-radius: 6px;
+  padding: 28px 26px;
+  display: flex;
+  gap: 18px;
+  align-items: flex-start;
+  transition: border-color 0.25s, transform 0.2s;
+  position: relative;
+  overflow: hidden;
+}
+
+.diff-card::before {
+  content: '';
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  height: 2px;
+  background: var(--blue-grad);
+  transform: scaleX(0);
+  transition: transform 0.3s;
+  transform-origin: left;
+}
+
+.diff-card:hover { border-color: rgba(0,100,255,0.35); transform: translateY(-4px); }
+.diff-card:hover::before { transform: scaleX(1); }
+
+.diff-icon {
+  flex-shrink: 0;
+  width: 44px; height: 44px;
+  background: rgba(0,87,255,0.12);
+  border: 1px solid rgba(0,87,255,0.25);
+  border-radius: 10px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.3rem;
+}
+
+.diff-content h4 {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 1.2rem;
+  letter-spacing: 0.02em;
+  margin-bottom: 6px;
+}
+.diff-content p {
+  font-size: 0.85rem;
+  color: var(--muted);
+  line-height: 1.6;
+  font-weight: 300;
+}
+
+/* ══════════════════════════════════════
+   DOBRA 3 — PROVA + CTA FINAL
+══════════════════════════════════════ */
+.dobra3 {
+  position: relative;
+  background: var(--black);
+  padding: 110px 5% 80px;
+  overflow: hidden;
+}
+
+.dobra3::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(0,150,255,0.4), transparent);
+}
+
+/* Big glow center */
+.dobra3-glow {
+  position: absolute;
+  top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+  width: 900px; height: 600px;
+  background: radial-gradient(ellipse, rgba(0,87,255,0.07) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+/* DEPOIMENTOS */
+.testimonials {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 20px;
+  margin-bottom: 80px;
+}
+
+.testi {
+  background: var(--black-3);
+  border: 1px solid rgba(0,100,255,0.12);
+  border-radius: 6px;
+  padding: 28px;
+  position: relative;
+  transition: border-color 0.25s;
+}
+.testi:hover { border-color: rgba(0,100,255,0.35); }
+
+.testi-quote {
+  font-size: 2.5rem;
+  line-height: 1;
+  background: var(--blue-grad);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  margin-bottom: 14px;
+  font-family: Georgia, serif;
+}
+
+.testi-text {
+  font-size: 0.9rem;
+  color: rgba(200,210,255,0.7);
+  line-height: 1.7;
+  font-weight: 300;
+  margin-bottom: 20px;
+}
+
+.testi-author {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.testi-avatar {
+  width: 40px; height: 40px;
+  border-radius: 50%;
+  background: var(--blue-grad);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 900;
+  font-size: 0.85rem;
+  color: #fff;
+  flex-shrink: 0;
+}
+
+.testi-name {
+  font-weight: 700;
+  font-size: 0.88rem;
+  color: var(--white);
+}
+.testi-role {
+  font-size: 0.75rem;
+  color: var(--muted);
+  font-weight: 300;
+}
+
+.testi-stars {
+  position: absolute;
+  top: 24px; right: 24px;
+  color: #FFD700;
+  font-size: 0.8rem;
+  letter-spacing: 2px;
+}
+
+/* CTA BOX FINAL */
+.cta-box {
+  background: var(--black-3);
+  border: 1px solid rgba(0,100,255,0.2);
+  border-radius: 8px;
+  padding: 60px 48px;
+  max-width: 660px;
+  margin: 0 auto;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.cta-box::before {
+  content: '';
+  position: absolute;
+  top: -1px; left: 10%; right: 10%;
+  height: 2px;
+  background: var(--blue-grad);
+  border-radius: 0 0 4px 4px;
+}
+
+/* Corner decorations */
+.cta-box::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at 0% 100%, rgba(0,87,255,0.08) 0%, transparent 40%),
+    radial-gradient(circle at 100% 0%, rgba(0,198,255,0.06) 0%, transparent 40%);
+  pointer-events: none;
+}
+
+.cta-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(0,87,255,0.12);
+  border: 1px solid rgba(0,87,255,0.3);
+  color: var(--blue-2);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  padding: 6px 16px;
+  border-radius: 3px;
+  margin-bottom: 20px;
+  position: relative;
+}
+
+.cta-title {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: clamp(2rem, 5vw, 3.5rem);
+  line-height: 1.05;
+  margin-bottom: 14px;
+  position: relative;
+}
+.cta-title .grad {
+  background: var(--blue-grad);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.cta-desc {
+  font-size: 0.98rem;
+  color: var(--muted);
+  font-weight: 300;
+  line-height: 1.7;
+  margin-bottom: 32px;
+  position: relative;
+}
+
+.cta-fields { display: flex; flex-direction: column; gap: 12px; position: relative; }
+
+/* FOOTER */
+footer {
+  background: var(--black-2);
+  border-top: 1px solid rgba(0,100,255,0.07);
+  padding: 32px 5%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.footer-logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.footer-logo svg { width: 32px; height: 32px; }
+
+.footer-name {
+  font-weight: 700;
+  font-size: 0.9rem;
+  color: var(--white);
+}
+.footer-sub {
+  font-size: 0.65rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--muted);
+}
+
+footer p {
+  font-size: 0.75rem;
+  color: rgba(200,210,255,0.2);
+}
+
+/* ANIMATIONS */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(28px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.reveal {
+  opacity: 0;
+  transform: translateY(32px);
+  transition: opacity 0.65s ease, transform 0.65s ease;
+}
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* RESPONSIVE */
+@media (max-width: 680px) {
+  .steps::before { display: none; }
+  .step:first-child, .step:last-child { border-radius: 6px; }
+  .step { border-radius: 6px; }
+  .steps { gap: 12px; }
+  .cta-box { padding: 36px 20px; }
+  footer { flex-direction: column; text-align: center; }
+  .ticket-deco, .ticket-deco-2 { display: none; }
+  nav .nav-cta { display: none; }
+}
+</style>
+</head>
+<body>
+
+<!-- TOP BAR -->
+<div class="topbar">
+  ⚡ Oferta especial para produtores de eventos · <em>Vagas limitadas este mês</em>
+</div>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">
+    <div class="logo-icon">
+      <!-- M logo replicado em SVG inline -->
+      <svg viewBox="0 0 100 90" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="lg" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" style="stop-color:#0057FF"/>
+            <stop offset="100%" style="stop-color:#00AAFF"/>
+          </linearGradient>
+        </defs>
+        <!-- Left arm (black) -->
+        <polygon points="0,80 20,80 50,10 35,10" fill="#F0F4FF"/>
+        <!-- Right arm (gradient) -->
+        <polygon points="50,10 65,10 100,80 80,80" fill="url(#lg)"/>
+        <!-- Arrow up -->
+        <polygon points="45,50 50,30 55,50" fill="url(#lg)" opacity="0.9"/>
+        <!-- Lines -->
+        <rect x="47" y="52" width="2" height="7" rx="1" fill="#F0F4FF" opacity="0.5"/>
+        <rect x="51" y="52" width="2" height="7" rx="1" fill="#F0F4FF" opacity="0.5"/>
+      </svg>
+    </div>
+    <div class="logo-text">
+      <span class="logo-name">Alcance Mídias</span>
+      <span class="logo-tag">Posicionamento Digital</span>
+    </div>
+  </div>
+  <a href="#cta-final" class="nav-cta">Quero vender mais →</a>
+</nav>
+
+<!-- ═══════════ DOBRA 1 ═══════════ -->
+<section class="hero">
+  <div class="hero-lines"></div>
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+  <div class="ticket-deco">Ingresso</div>
+  <div class="ticket-deco-2">Evento</div>
+
+  <p class="hero-eyebrow">Alcance Mídias · Tráfego para Eventos</p>
+
+  <h1 class="hero-title">
+    Venda Seus<br>
+    <span class="grad">Ingressos</span><br>
+    <span class="outline">Antes do Evento</span>
+  </h1>
+
+  <p class="hero-sub">
+    Somos especialistas em tráfego para eventos musicais. Já <strong>geramos mais de R$3 milhões em ingressos vendidos</strong>
+    em mais de 40 eventos pelo Brasil — com ROAS médio de 35x.
+  </p>
+
+  <div class="hero-form">
+    <p class="form-title">Fale com a nossa equipe agora</p>
+    <div class="fields">
+      <input type="text" placeholder="Seu nome completo" />
+      <input type="tel" placeholder="WhatsApp com DDD" />
+      <input type="text" placeholder="Nome do seu evento" />
+      <select>
+        <option value="" disabled selected>Tipo de evento</option>
+        <option>Show / Festival</option>
+        <option>Festa / Balada</option>
+        <option>Evento esportivo</option>
+        <option>Congresso / Palestra</option>
+        <option>Teatro / Stand-up</option>
+        <option>Outro</option>
+      </select>
+      <button class="btn-main" onclick="handleSubmit()">
+        QUERO LOTAR MEU EVENTO →
+      </button>
+    </div>
+    <p class="form-note">🔒 Seus dados estão seguros. Retorno em até 2h.</p>
+  </div>
+
+  <div class="hero-stats">
+    <div class="stat">
+      <span class="stat-n">R$3M+</span>
+      <span class="stat-l">Em ingressos vendidos</span>
+    </div>
+    <div class="stat-sep"></div>
+    <div class="stat">
+      <span class="stat-n">40+</span>
+      <span class="stat-l">Eventos pelo Brasil</span>
+    </div>
+    <div class="stat-sep"></div>
+    <div class="stat">
+      <span class="stat-n">141x</span>
+      <span class="stat-l">Maior ROAS registrado</span>
+    </div>
+    <div class="stat-sep"></div>
+    <div class="stat">
+      <span class="stat-n">R$7,13</span>
+      <span class="stat-l">Custo médio/ingresso</span>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ DOBRA 2 ═══════════ -->
+<section class="dobra2">
+  <div class="ticket-bg"></div>
+  <div class="container">
+
+    <p class="section-eyebrow reveal">Como trabalhamos</p>
+    <h2 class="section-title reveal">Do Anúncio ao <span class="grad">Ingresso Vendido</span></h2>
+    <p class="section-desc reveal">Um processo direto, testado em dezenas de eventos por todo o Brasil.</p>
+
+    <div class="steps">
+      <div class="step reveal">
+        <div class="step-num">1</div>
+        <span class="step-icon">🎯</span>
+        <h3 class="step-title">Diagnóstico do Evento</h3>
+        <p class="step-desc">Mapeamos público, data, região e concorrência para montar a estratégia certa — sem achismo.</p>
+      </div>
+      <div class="step reveal">
+        <div class="step-num">2</div>
+        <span class="step-icon">🎨</span>
+        <h3 class="step-title">Criação dos Criativos</h3>
+        <p class="step-desc">Peças de alta conversão: vídeos, carrosseis e stories que param o dedo e geram urgência de compra.</p>
+      </div>
+      <div class="step reveal">
+        <div class="step-num">3</div>
+        <span class="step-icon">🚀</span>
+        <h3 class="step-title">Tráfego no Ar</h3>
+        <p class="step-desc">Campanhas rodando no Meta Ads e Google em até 72h, com segmentação precisa por interesses e localização.</p>
+      </div>
+      <div class="step reveal">
+        <div class="step-num">4</div>
+        <span class="step-icon">📊</span>
+        <h3 class="step-title">Otimização Diária</h3>
+        <p class="step-desc">Monitoramos CPL, custo por ingresso e ROAS todos os dias — e ajustamos para escalar o que vende.</p>
+      </div>
+    </div>
+
+    <p class="section-eyebrow reveal" style="margin-top: 20px;">Por que escolher a Alcance</p>
+    <h2 class="section-title reveal">Diferenciais que <span class="grad">Fazem a Diferença</span></h2>
+    <p class="section-desc reveal">Não somos uma agência genérica. Somos especialistas em eventos e resultados.</p>
+
+    <div class="diff-grid">
+      <div class="diff-card reveal">
+        <div class="diff-icon">🎟️</div>
+        <div class="diff-content">
+          <h4>Foco Total em Eventos</h4>
+          <p>Dominamos o ciclo de vendas de ingressos — do lançamento à última hora antes do evento.</p>
+        </div>
+      </div>
+      <div class="diff-card reveal">
+        <div class="diff-icon">📍</div>
+        <div class="diff-content">
+          <h4>Segmentação por Raio</h4>
+          <p>Atingimos quem está próximo do seu evento e tem perfil para comprar. Zero desperdício de verba.</p>
+        </div>
+      </div>
+      <div class="diff-card reveal">
+        <div class="diff-icon">⚡</div>
+        <div class="diff-content">
+          <h4>Ativação em 72h</h4>
+          <p>Do briefing ao primeiro anúncio rodando em até 3 dias úteis. Sem burocracia.</p>
+        </div>
+      </div>
+      <div class="diff-card reveal">
+        <div class="diff-icon">📈</div>
+        <div class="diff-content">
+          <h4>Relatório Semanal Claro</h4>
+          <p>Você recebe um relatório simples todo semana com quantos viram, clicaram e compraram.</p>
+        </div>
+      </div>
+      <div class="diff-card reveal">
+        <div class="diff-icon">🔁</div>
+        <div class="diff-content">
+          <h4>Remarketing Inteligente</h4>
+          <p>Quem visitou a página de ingresso mas não comprou recebe anúncio personalizado até converter.</p>
+        </div>
+      </div>
+      <div class="diff-card reveal">
+        <div class="diff-icon">🤝</div>
+        <div class="diff-content">
+          <h4>Atendimento Direto no WhatsApp</h4>
+          <p>Fala direto com o gestor de tráfego — não com um estagiário ou bot.</p>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ═══════════ DOBRA 3 ═══════════ -->
+<section class="dobra3" id="cta-final">
+  <div class="dobra3-glow"></div>
+  <div class="container">
+
+    <p class="section-eyebrow reveal">Dados reais do Meta Ads</p>
+    <h2 class="section-title reveal">Cases <span class="grad">Comprovados</span></h2>
+    <p class="section-desc reveal" style="margin-bottom: 48px;">Números reais. Sem estimativas, sem promessas vazias. Esses são os resultados que entregamos.</p>
+
+    <div class="testimonials">
+      <div class="testi reveal">
+        <div class="testi-stars">ROAS 141x</div>
+        <div class="testi-quote">"</div>
+        <p class="testi-text">R$904.005 em ingressos vendidos com apenas R$6.398 de mídia investida. Custo por ingresso de R$4,03 — o melhor resultado do nosso portfólio.</p>
+        <div class="testi-author">
+          <div class="testi-avatar">CTD</div>
+          <div>
+            <p class="testi-name">Cê Tá Doido Festival</p>
+            <p class="testi-role">Belo Horizonte · MG · 1.588 ingressos</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="testi reveal">
+        <div class="testi-stars">ROAS 80x</div>
+        <div class="testi-quote">"</div>
+        <p class="testi-text">R$130.470 em ingressos com apenas R$1.627 de mídia. 300 ingressos vendidos com custo médio de R$5,42 por compra.</p>
+        <div class="testi-author">
+          <div class="testi-avatar">PND</div>
+          <div>
+            <p class="testi-name">Panda — Varanda Estadia</p>
+            <p class="testi-role">Edição especial · 300 ingressos</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="testi reveal">
+        <div class="testi-stars">ROAS 36x</div>
+        <div class="testi-quote">"</div>
+        <p class="testi-text">R$218.668 em ingressos com R$6.046 de mídia. 454 ingressos vendidos em Goiânia com segmentação regional precisa.</p>
+        <div class="testi-author">
+          <div class="testi-avatar">CTD</div>
+          <div>
+            <p class="testi-name">Cê Tá Doido Festival</p>
+            <p class="testi-role">Goiânia · GO · 454 ingressos</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="cta-box reveal">
+      <div class="cta-badge">🎟️ Vagas limitadas por período de evento</div>
+      <h2 class="cta-title">Seu evento pode ser<br>o <span class="grad">próximo a lotar</span></h2>
+      <p class="cta-desc">Preencha abaixo e entraremos em contato via WhatsApp em até <strong style="color:var(--white)">2 horas</strong> com um diagnóstico gratuito para o seu evento.</p>
+      <div class="cta-fields">
+        <input type="text" id="cta-nome" placeholder="Seu nome completo" />
+        <input type="tel" id="cta-tel" placeholder="WhatsApp com DDD" />
+        <input type="text" id="cta-evento" placeholder="Nome do seu evento" />
+        <button class="btn-main" onclick="handleSubmit()">
+          QUERO UM DIAGNÓSTICO GRATUITO →
+        </button>
+      </div>
+      <p class="form-note" style="margin-top:14px;">🔒 100% gratuito · Sem compromisso · Resposta em até 2h</p>
+    </div>
+
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">
+    <svg viewBox="0 0 100 90" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="lg2" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" style="stop-color:#0057FF"/>
+          <stop offset="100%" style="stop-color:#00AAFF"/>
+        </linearGradient>
+      </defs>
+      <polygon points="0,80 20,80 50,10 35,10" fill="#F0F4FF"/>
+      <polygon points="50,10 65,10 100,80 80,80" fill="url(#lg2)"/>
+      <polygon points="45,50 50,30 55,50" fill="url(#lg2)" opacity="0.9"/>
+    </svg>
+    <div>
+      <p class="footer-name">Alcance Mídias</p>
+      <p class="footer-sub">Posicionamento Digital</p>
+    </div>
+  </div>
+  <p>© 2025 Alcance Mídias · Brasília, DF · Todos os direitos reservados</p>
+</footer>
+
+<script>
+// ── CONFIG — altere aqui ──────────────────────────────────
+const APPS_SCRIPT_URL = 'COLE_AQUI_A_URL_DO_SEU_APPS_SCRIPT';
+const WHATSAPP_NUM    = '5561999999999'; // 55 + DDD + número, sem espaços
+// ─────────────────────────────────────────────────────────
+
+// Scroll reveal
+const obs = new IntersectionObserver((entries) => {
+  entries.forEach((e, i) => {
+    if (e.isIntersecting) {
+      setTimeout(() => e.target.classList.add('visible'), i * 90);
+      obs.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.1 });
+document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+
+// Coleta dados de qualquer form da página
+function coletarDados() {
+  let nome = '', tel = '', evento = '', tipo = '';
+
+  // CTA final
+  nome   = document.getElementById('cta-nome')?.value.trim()   || '';
+  tel    = document.getElementById('cta-tel')?.value.trim()    || '';
+  evento = document.getElementById('cta-evento')?.value.trim() || '';
+
+  // Fallback: hero form
+  if (!nome || !tel) {
+    document.querySelectorAll('.fields').forEach(form => {
+      const ns = form.querySelectorAll('input, select');
+      if (ns[0]?.value && !nome)   nome   = ns[0].value.trim();
+      if (ns[1]?.value && !tel)    tel    = ns[1].value.trim();
+      if (ns[2]?.value && !evento) evento = ns[2].value.trim();
+      if (ns[3]?.value && !tipo)   tipo   = ns[3].value.trim();
+    });
+  }
+
+  return { nome, tel, evento, tipo };
+}
+
+// Envia para o Google Sheets via Apps Script
+async function salvarNoSheets(dados) {
+  try {
+    await fetch(APPS_SCRIPT_URL, {
+      method : 'POST',
+      mode   : 'no-cors', // necessário para Apps Script
+      headers: { 'Content-Type': 'application/json' },
+      body   : JSON.stringify(dados)
+    });
+  } catch (err) {
+    console.warn('Sheets: falha silenciosa —', err.message);
+    // Não bloqueia o fluxo — WhatsApp abre de qualquer forma
+  }
+}
+
+// Handler principal
+async function handleSubmit() {
+  const { nome, tel, evento, tipo } = coletarDados();
+
+  if (!nome || !tel) {
+    alert('Preencha seu nome e WhatsApp para continuar 🎟️');
+    return;
+  }
+
+  // 1. Salva no Sheets (em background, sem bloquear)
+  salvarNoSheets({ nome, tel, evento, tipo });
+
+  // 2. Redireciona para página de obrigado
+  window.location.href = '/obrigado';
+}
+</script>
+
+</body>
+</html>
